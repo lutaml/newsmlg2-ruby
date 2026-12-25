@@ -61,11 +61,10 @@ RSpec.describe 'IPTC official examples' do
         # LISTING_24 takes liberties the XSD does not allow: dot-run
         # placeholders for item content, and itemRef children directly
         # inside itemSet's packageItem (the XSD puts them in groupSet).
-        # Typed models drop both (as python-newsmlg2 does), so strip them
-        # from the comparison.
-        compared = source.gsub(/>\s*\.{3,}\s*</, '><')
-                         .gsub(%r{<itemRef\s+residref="N\d+"\s*/>}, '')
-        expect_no_information_loss(once, compared)
+        # The typed models map neither, and lutaml keeps such unmodelled
+        # content as residue and re-emits it (lutaml 0.12.19 onward), so
+        # the round trip carries both and the comparison needs no strip.
+        expect_no_information_loss(once, source)
       end
     end
   end
