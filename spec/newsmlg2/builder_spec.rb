@@ -137,7 +137,11 @@ RSpec.describe Newsmlg2::Builder do
       end
       expect(doc.item.item_meta.version_created.text).to eq('2026-08-30')
       expect(doc.item.content_meta.content_created.text).to eq('2026-08-30T12:00:00+00:00')
-      expect(doc.item.content_meta.headlines.first.text).to eq('symbol_headline')
+      # A headline is a Label1Type, whose mixed content is declared as a
+      # collection, so the coerced scalar arrives as a single text run and
+      # to_s joins the runs into the string a reader wants.
+      expect(doc.item.content_meta.headlines.first.text).to eq(['symbol_headline'])
+      expect(doc.item.content_meta.headlines.first.to_s).to eq('symbol_headline')
     end
   end
 
